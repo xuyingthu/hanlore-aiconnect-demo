@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hanlore × AI Connect</title>
+    <meta
+      name="description"
+      content="Try a zero-API-cost Chinese learning tutor powered by each visitor's own AI account."
+    />
+    <meta property="og:title" content="Hanlore × AI Connect" />
+    <meta property="og:image" content="https://hanlore-connect.apps.grok.bot/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css"
+    />
+    <script type="module" crossorigin src="./assets/index-Ce12zr_I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjOLnj4z.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand-row">
+          <a class="brand" href="./">
+            <svg class="brand-seal" viewBox="0 0 37 41" aria-hidden="true">
+              <rect width="37" height="41" rx="3" fill="#b95e4d" />
+              <rect x="4.5" y="4.5" width="28" height="32" fill="none" stroke="#f0bfaa" />
+              <text
+                x="18.5"
+                y="27"
+                text-anchor="middle"
+                font-size="18"
+                font-family="serif"
+                fill="#fff8ee"
+              >
+                汉
+              </text>
+            </svg>
+            <div>
+              <h1 class="brand-name">Hanlore × AI Connect</h1>
+              <p class="brand-kicker">Chinese character origins & idiom stories</p>
+            </div>
+          </a>
+          <nav class="header-links" aria-label="Related sites">
+            <a href="https://hanlore.quantumstudiohk.com/" rel="noreferrer">Hanlore studio</a>
+            <a href="https://github.com/tensorpass/aiconnect" rel="noreferrer">AI Connect SDK</a>
+          </nav>
+        </div>
+        <p class="lede">
+          Try a zero-API-cost Chinese learning tutor powered by each visitor's own AI account.
+        </p>
+      </header>
+
+      <main class="studio">
+        <section class="panel explorer" aria-labelledby="explorer-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Studio explorer</p>
+              <h2 id="explorer-title">Hanlore Studio Explorer</h2>
+              <p>Open a curated lesson, then send the same prompt to the live tutor.</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Lesson categories">
+            <button class="tab" id="tab-characters" role="tab" aria-selected="true" aria-controls="panel-characters">
+              Hanzi Origins (8)
+            </button>
+            <button class="tab" id="tab-idioms" role="tab" aria-selected="false" aria-controls="panel-idioms">
+              Idiom Stories (5)
+            </button>
+          </div>
+
+          <div id="panel-characters" role="tabpanel" aria-labelledby="tab-characters">
+            <div class="card-grid" id="character-grid"></div>
+          </div>
+          <div id="panel-idioms" role="tabpanel" aria-labelledby="tab-idioms" hidden>
+            <div class="card-grid" id="idiom-grid"></div>
+          </div>
+
+          <article class="detail" id="lesson-detail" hidden></article>
+        </section>
+
+        <section class="panel chat-card" aria-labelledby="tutor-title">
+          <p class="eyebrow">Live tutor</p>
+          <h2 id="tutor-title">Hanlore AI Tutor</h2>
+          <p class="chat-note">
+            Connect with AI Wallet or OpenRouter. Answers run on your own ChatGPT, Claude, Gemini, Grok,
+            or OpenRouter account, so this site holds no API key and pays nothing per reply.
+          </p>
+          <div class="chat-frame">
+            <aiconnect-chat
+              id="hanlore-chat"
+              variant="inline"
+              heading="Hanlore AI Tutor · Powered by AI Connect"
+              intro="Ask about a character origin, an idiom story, or what to learn today."
+              placeholder="Ask about 明, 塞翁失马, or a beginner lesson…"
+              locale="en"
+            ></aiconnect-chat>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <strong>Zero-backend architecture.</strong>
+        This page loads <code>@tensorpass/aiconnect-elements</code> from jsDelivr, serves a curated
+        Hanlore catalog through client-side <code>tools</code>, and draws lesson cards with
+        <code>renderToolResults</code>. There is no application server, no MCP endpoint, and no
+        provider API key on this origin.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status"></div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      defer
+    ></script>
+  </body>
+</html>
